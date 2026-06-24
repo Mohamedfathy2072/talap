@@ -1,0 +1,60 @@
+.auto-print-receipt-host {
+    display: none;
+}
+
+.receipt {
+    box-shadow: 0 0 1in -0.25in rgba(0, 0, 0, 0.5);
+    padding: 2mm;
+    margin: 0 auto;
+    max-width: 80mm;
+    background: #fff;
+    color: #000;
+    font-size: 12px;
+    p {
+        margin: 0;
+        word-break: break-word;
+        white-space: normal;
+        font-size: 12px;
+    }
+
+    span {
+        word-break: break-word;
+        font-size: 12px;
+    }
+    .info {
+        border-bottom: 2px solid #000;
+    }
+    .item {
+        margin-bottom: 3px;
+        page-break-inside: avoid;
+        border-bottom: 2px solid #000;
+    }
+
+    hr {
+        border: none;
+        border-top: 1px dashed #000;
+        margin: 4px 0;
+    }
+
+    .total {
+        font-weight: bold;
+        font-size: 12px;
+    }
+}
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    .auto-print-receipt-host {
+        display: block;
+        position: absolute;
+        top: 0;
+        right: 0;
+    }
+
+    .receipt,
+    .receipt * {
+        visibility: visible;
+    }
+}
